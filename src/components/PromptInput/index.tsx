@@ -9,7 +9,13 @@ import {
   GenerateButton,
 } from "./styles";
 
-function PromptInput() {
+interface PromptInputProps {
+  prompt: string;
+  onPromptChange: (value: string) => void;
+  onGenerate: () => void;
+}
+
+function PromptInput({ prompt, onPromptChange, onGenerate }: PromptInputProps) {
   return (
     <Container>
       <Title>Encontre a harmonia das cores.</Title>
@@ -20,9 +26,13 @@ function PromptInput() {
       </Description>
 
       <InputContainer>
-        <TextArea placeholder="Ex.: Uma cafeteria aconchegante, com tons terrosos e verdes..." />
+        <TextArea
+          value={prompt}
+          onChange={(e) => onPromptChange(e.target.value)}
+          placeholder="Ex.: Uma cafeteria aconchegante, com tons terrosos e verdes..."
+        />
 
-        <GenerateButton>
+        <GenerateButton onClick={onGenerate}>
           <Sparkles size={16} />
           Gerar paleta
         </GenerateButton>
