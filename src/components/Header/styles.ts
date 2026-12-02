@@ -8,6 +8,11 @@ export const Container = styled.header`
 
   padding: 20px 50px;
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    padding: 18px 16px;
+  }
 `;
 
 export const Brand = styled.div`
@@ -21,7 +26,10 @@ export const Brand = styled.div`
   color: ${({ theme }) => theme.colors.primary};
   transition: color 0.2s ease-in-out;
 
+  white-space: nowrap;
+
   svg {
+    flex-shrink: 0;
     color: inherit;
     transition: color 0.2s ease-in-out;
   }
@@ -35,4 +43,9 @@ export const Subtitle = styled.span`
   color: ${({ theme }) => theme.colors.secondary};
   font-size: 13px;
   font-weight: 500;
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    display: none;
+  }
 `;
