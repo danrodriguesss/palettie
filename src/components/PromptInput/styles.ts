@@ -3,11 +3,19 @@ import styled from "styled-components";
 export const Container = styled.section`
   width: 100%;
   max-width: 700px;
-  margin: 80px auto 0;
+  margin: 80px auto 0px;
+  padding: 0px 30px;
 
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    margin-top: 50px;
+    padding: 0px 16px;
+    gap: 16px;
+  }
 `;
 
 export const Title = styled.h1`
@@ -17,6 +25,12 @@ export const Title = styled.h1`
   text-align: center;
 
   color: ${({ theme }) => theme.colors.primary};
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    font-size: 25px;
+    letter-spacing: -0.8px;
+  }
 `;
 
 export const Description = styled.p`
@@ -25,6 +39,11 @@ export const Description = styled.p`
   text-align: center;
 
   color: ${({ theme }) => theme.colors.secondary};
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    font-size: 14px;
+  }
 `;
 
 export const InputContainer = styled.div`
@@ -42,10 +61,18 @@ export const InputContainer = styled.div`
   &:focus-within {
     border-color: ${({ theme }) => theme.colors.secondary};
   }
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
 `;
 
 export const TextArea = styled.textarea`
   flex: 1;
+  min-width: 0px;
   min-height: 50px;
   resize: none;
 
@@ -58,6 +85,12 @@ export const TextArea = styled.textarea`
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.secondary};
+  }
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    width: 100%;
+    min-height: 80px;
   }
 `;
 
