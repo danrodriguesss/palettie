@@ -5,12 +5,28 @@ export const Container = styled.section`
   max-width: 1000px;
   margin: 60px auto 0px;
   padding: 0px 30px;
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    margin-top: 40px;
+    padding: 0 16px;
+  }
 `;
 
 export const PaletteGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
+
+  /* Tablets e telas menores */
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 `;
 
 export const ColorCard = styled.div`
@@ -73,6 +89,16 @@ export const ColorPreview = styled.button<{ $color: string }>`
 
   &:focus-visible ${CopyIcon} {
     opacity: 1;
+  }
+
+  /* Tablets e telas menores */
+  @media (max-width: 900px) {
+    height: 240px;
+  }
+
+  /* Celulares */
+  @media (max-width: 600px) {
+    height: 180px;
   }
 `;
 
