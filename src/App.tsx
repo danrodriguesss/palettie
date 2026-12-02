@@ -4,10 +4,7 @@ import Header from "./components/Header";
 import PromptInput from "./components/PromptInput";
 import PaletteViewer from "./components/PaletteViewer";
 
-export interface Color {
-  name: string;
-  hex: string;
-}
+import type { Color } from "./types/palette";
 
 const initalPalette: Color[] = [
   { name: "Terracota", hex: "#C16A4A" },

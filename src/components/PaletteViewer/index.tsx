@@ -1,5 +1,6 @@
-import { useState } from "react";
-import type { Color } from "../../App";
+import { useEffect, useState } from "react";
+import type { Color } from "../../types/palette";
+import { Copy, Check } from "lucide-react";
 import {
   Container,
   PaletteGrid,
@@ -9,6 +10,7 @@ import {
   ColorName,
   ColorHex,
   CopyFeedback,
+  CopyIcon,
 } from "./styles";
 
 interface PaletteViewerProps {
@@ -17,6 +19,16 @@ interface PaletteViewerProps {
 
 const PaletteViewer = ({ colors }: PaletteViewerProps) => {
   const [copiedColor, setCopiedColor] = useState("");
+
+  useEffect(() => {
+    if (!copiedColor) return;
+
+    const timeout = setTimeout(() => {
+      setCopiedColor("");
+    }, 2000);
+
+    return () => clearTimeout(timeout);
+  }, [copiedColor]);
 
   const handleCopy = async (hex: string) => {
     try {
@@ -36,7 +48,20 @@ const PaletteViewer = ({ colors }: PaletteViewerProps) => {
               $color={color.hex}
               onClick={() => handleCopy(color.hex)}
               title={`Copiar ${color.hex}`}
-            />
+              aria-label={
+                copiedColor === color.hex
+                  ? `Cor ${color.name} copiada!`
+                  : `Copiar a cor ${color.name}, código ${color.hex}`
+              }
+            >
+              <CopyIcon>
+                {copiedColor === color.hex ? (
+                  <Check size={16} />
+                ) : (
+                  <Copy size={16} />
+                )}
+              </CopyIcon>
+            </ColorPreview>
 
             <ColorInfo>
               <ColorName>{color.name}</ColorName>
