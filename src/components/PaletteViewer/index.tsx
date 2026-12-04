@@ -42,8 +42,8 @@ const PaletteViewer = ({ colors }: PaletteViewerProps) => {
   return (
     <Container>
       <PaletteGrid>
-        {colors.map((color) => (
-          <ColorCard key={color.hex}>
+        {colors.map((color, index) => (
+          <ColorCard key={index}>
             <ColorPreview
               $color={color.hex}
               onClick={() => handleCopy(color.hex)}

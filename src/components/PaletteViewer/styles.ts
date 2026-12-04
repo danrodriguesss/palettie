@@ -68,7 +68,9 @@ export const ColorPreview = styled.button<{ $color: string }>`
 
   cursor: pointer;
 
-  transition: transform 0.2s ease;
+  transition:
+    background-color 0.4s ease,
+    transform 0.2s ease;
 
   &:hover {
     transform: translateY(-5px);

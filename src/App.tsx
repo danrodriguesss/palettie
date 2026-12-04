@@ -6,7 +6,7 @@ import PaletteViewer from "./components/PaletteViewer";
 
 import type { Color } from "./types/palette";
 
-import { hslToHex } from "./utils/generatePalette";
+import { generatePalette } from "./utils/generatePalette";
 
 const initalPalette: Color[] = [
   { name: "Terracota", hex: "#C16A4A" },
@@ -21,10 +21,9 @@ function App() {
   const [palette, setPalette] = useState<Color[]>(initalPalette);
 
   const handleGenerate = () => {
-    console.log("Prompt enviado:", prompt);
-    console.log("Teste de hslToHex:", hslToHex(0, 100, 50));
-    console.log("Teste de hslToHex:", hslToHex(120, 100, 50));
-    console.log("Teste de hslToHex:", hslToHex(240, 100, 50));
+    const newPalette = generatePalette();
+
+    setPalette(newPalette);
   };
 
   return (
@@ -36,8 +35,6 @@ function App() {
         onGenerate={handleGenerate}
       />
       <PaletteViewer colors={palette} />
-
-      <p>{prompt}</p>
     </>
   );
 }

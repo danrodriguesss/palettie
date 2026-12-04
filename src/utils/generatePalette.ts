@@ -1,3 +1,6 @@
+import type { Color } from "../types/palette";
+import { getColorName } from "./getColorName";
+
 export const hslToHex = (
   hue: number,
   saturation: number,
@@ -40,4 +43,33 @@ export const hslToHex = (
       .padStart(2, "0");
 
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+};
+
+export const generatePalette = (): Color[] => {
+  // Escolhe um matiz aleatório entre 0 e 359
+  const baseHue = Math.floor(Math.random() * 360);
+
+  // Define os intervalos entre as cores
+  const hueOffsets = [-40, -20, 0, 20, 40];
+
+  // Define a luminosidade de cada cor
+  const lightnessValues = [38, 48, 58, 68, 78];
+
+  const usedNames = new Set<string>();
+
+  return hueOffsets.map((offset, index) => {
+    const hue = (baseHue + offset + 360) % 360;
+    const saturation = 55;
+    const lightness = lightnessValues[index];
+
+    const hex = hslToHex(hue, saturation, lightness);
+
+    const name = getColorName(hue, saturation, lightness, usedNames);
+
+    usedNames.add(name);
+    return {
+      name,
+      hex,
+    };
+  });
 };
