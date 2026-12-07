@@ -13,9 +13,15 @@ interface PromptInputProps {
   prompt: string;
   onPromptChange: (value: string) => void;
   onGenerate: () => void;
+  isLoading: boolean;
 }
 
-function PromptInput({ prompt, onPromptChange, onGenerate }: PromptInputProps) {
+function PromptInput({
+  prompt,
+  onPromptChange,
+  onGenerate,
+  isLoading,
+}: PromptInputProps) {
   return (
     <Container>
       <Title>Encontre a harmonia das cores.</Title>
@@ -32,9 +38,13 @@ function PromptInput({ prompt, onPromptChange, onGenerate }: PromptInputProps) {
           placeholder="Ex.: Uma cafeteria aconchegante, com tons terrosos e verdes..."
         />
 
-        <GenerateButton onClick={onGenerate}>
+        <GenerateButton
+          onClick={onGenerate}
+          disabled={isLoading}
+          aria-busy={isLoading}
+        >
           <Sparkles size={16} />
-          Gerar paleta
+          {isLoading ? "Gerando..." : "Gerar paleta"}
         </GenerateButton>
       </InputContainer>
     </Container>
